@@ -7,8 +7,9 @@ const halus = (a, b, x) => { x = klem((x - a) / (b - a)); return x * x * (3 - 2 
 
 const polos = () => { // tampilan biasa bila 3D tidak bisa jalan; posisi baca tamu dijaga
   const bawah = bagian.getBoundingClientRect().bottom, lewat = bawah < 0;
-  bagian.classList.remove('im-hidup');
+  bagian.classList.remove('im-hidup', 'im-siap');
   if (lewat) scrollBy({ top: bagian.getBoundingClientRect().bottom - bawah, behavior: 'instant' });
+  else if (bagian.getBoundingClientRect().top < 0) bagian.scrollIntoView({ behavior: 'instant' });
 };
 
 // Kurva mulus tanpa lonjakan melewati titik-titik [progres, nilai]
@@ -23,6 +24,10 @@ const kurva = k => {
   };
 };
 
+// Selama halaman rumah gadang masih menutupi lorong, kamera lorong menunggu di titik awal
+const tumpang = () => bagian.previousElementSibling?.classList.contains('hal-hidup') ? -parseFloat(getComputedStyle(bagian).marginTop) - panggung.clientHeight : 0;
+const batal = () => !bagian.classList.contains('im-hidup'); // halaman sudah beralih ke tampilan biasa
+
 async function mulai() {
   let T;
   try { T = await import('./three.module.min.js'); }
@@ -32,9 +37,10 @@ async function mulai() {
     const url = URL.createObjectURL(await r.blob()), g = new Image(); g.src = url; await g.decode(); URL.revokeObjectURL(url);
     const t = new T.Texture(g); t.colorSpace = warna ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 4; t.needsUpdate = true; return t;
   };
-  const [polaK, polaM, fAdi, fDian, fDua] = await Promise.all([muat('img/pola-melayu.jpg'), muat('img/pola-minang.jpg'), muat('img/adi.webp', 1), muat('img/dian.webp', 1), muat('img/galeri-5-besar.webp', 1)]);
+  const [polaK, polaM, fAdi, fDian, fDua, bSudut, bUntai] = await Promise.all([muat('img/pola-melayu.jpg'), muat('img/pola-minang.jpg'), muat('img/adi.webp', 1), muat('img/dian.webp', 1), muat('img/galeri-5-besar.webp', 1), muat('img/bunga-sudut.webp', 1), muat('img/bunga-untai.webp', 1)]);
   for (const t of [polaK, polaM]) t.wrapS = T.RepeatWrapping;
 
+  if (batal()) return;
   const R = new T.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'high-performance' });
   R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
   const S = new T.Scene(), GELAP = 0x1a0308; S.background = new T.Color(GELAP); S.fog = new T.FogExp2(GELAP, .034);
@@ -113,6 +119,10 @@ async function mulai() {
     const o = new T.Path(); o.moveTo(-w / 2, -h / 2); o.lineTo(-w / 2, h / 2); o.lineTo(w / 2, h / 2); o.lineTo(w / 2, -h / 2); o.closePath(); s.holes.push(o);
     return new T.Mesh(new T.ExtrudeGeometry(s, { depth: .07, bevelSize: .025, bevelThickness: .03, bevelSegments: 3, curveSegments: 1 }), EMAS);
   };
+  // Rangkaian bunga; tepi daun dihaluskan lewat alphaToCoverage agar tidak perlu diurutkan
+  const bahanBunga = t => new T.MeshBasicMaterial({ map: t, alphaTest: .4, alphaToCoverage: true, side: T.DoubleSide, toneMapped: false, color: 0xf2e6da });
+  const MSUDUT = bahanBunga(bSudut), MUNTAI = bahanBunga(bUntai), GSUDUT = new T.PlaneGeometry(1, 1), GUNTAI = new T.PlaneGeometry(1, 1 / 3);
+  const rampai = (induk, untai, x, y, z, s, fx = 1, fy = 1) => { const m = new T.Mesh(untai ? GUNTAI : GSUDUT, untai ? MUNTAI : MSUDUT); m.position.set(x, y, z); m.scale.set(s * fx, s * fy, 1); induk.add(m); return m; };
   const potret = (t, x, y, z, w, h, kain) => {
     const G = new T.Group(); G.position.set(x, BAWAH + TINGGI, z); const dalam = new T.Group(); dalam.position.y = y - BAWAH - TINGGI; G.add(dalam);
     const foto = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: t, toneMapped: false, fog: false })); dalam.add(foto, bingkai(w, h));
@@ -123,6 +133,7 @@ async function mulai() {
         const m = new T.Mesh(g, k); m.position.set((n - (alas.length - 1) / 2) * lb, 0, -.05); dalam.add(m);
       });
       dalam.add(bingkai(w + .72, h + .72, .04));
+      const bs = w * .66, tx = w / 2 + .5, ty = h / 2 + .5; rampai(dalam, 0, -tx + bs / 2, ty - bs / 2, .16, bs); rampai(dalam, 0, tx - bs / 2, -ty + bs / 2, .16, bs, -1, -1);
       for (const s of [-1, 1]) { const p = BAWAH + TINGGI - y - h / 2 - .3, c = new T.Mesh(new T.CylinderGeometry(.014, .014, p, 8), EMAS); c.position.set(s * w * .42, h / 2 + .36 + p / 2, 0); dalam.add(c); }
     }
     S.add(G); return { G, foto };
@@ -151,6 +162,11 @@ async function mulai() {
   { const g = new T.PlaneGeometry(27, 2.6), u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 27 / LEBARPOLA, .34 + u.getY(i) * .43);
     const alas = new T.Mesh(g, MARUN); alas.rotation.x = -Math.PI / 2; alas.position.set(0, BAWAH + .15, -50.7); S.add(alas);
     const tepi = new T.Mesh(new T.BoxGeometry(27, .16, .06), EMAS); tepi.position.set(0, BAWAH + .07, -49.4); S.add(tepi); }
+
+  // Gundukan bunga di kedua sisi jalan, untaian di langit-langit tiap tabir, dan bunga di panggung
+  for (let z = -2.5, i = 0; z > UJUNG + 1; z -= 2.6, i++) for (const s of [-1, 1]) rampai(S, 1, s * 3.15, BAWAH + .34, z + s * .3, 2.5 + (i % 3) * .25, (i % 2 ? 1 : -1), 1);
+  for (const z of [ZA, ZB, ZC]) for (const x of [-2.9, 0, 2.9]) rampai(S, 1, x, BAWAH + TINGGI - .42, z + .55, 3.5, x > 0 ? -1 : 1, 1);
+  for (let i = -5; i <= 5; i++) { rampai(S, 1, i * 2.6, ATAS + .5, -50.75, 2.5, i & 1 ? 1 : -1, 1); rampai(S, 1, i * 2.6 + .6, BAWAH + .42, -49.6 + (i & 1) * .1, 3.1, i & 1 ? -1 : 1, 1); }
 
   // Cahaya: lentera yang dibawa tamu, dan satu di tiap pemberhentian
   S.add(new T.HemisphereLight(0xffe3bd, 0x3a0a12, .75));
@@ -182,7 +198,7 @@ async function mulai() {
   const tuju = [0, 0], arah = [0, 0];
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { tuju[0] = e.clientX / innerWidth * 2 - 1; tuju[1] = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
 
-  const JENDELA = [[-1, .0, .07, .12], [.215, .255, .355, .395], [.535, .575, .675, .715], [.875, .915, 2, 3]];
+  const JENDELA = [[-.012, .012, .07, .12], [.215, .255, .355, .395], [.535, .575, .675, .715], [.875, .915, 2, 3]];
   let p = 0, lalu = 0, terlihat = false, jalan = false, baru = true, lambat = 0, hitung = 0;
   const gambar = w => {
     const t = w / 1000; arah[0] += (tuju[0] - arah[0]) * .05; arah[1] += (tuju[1] - arah[1]) * .05;
@@ -190,7 +206,7 @@ async function mulai() {
     K.rotation.set(-arah[1] * .02, -arah[0] * .035 + (xJ(p + .006) - xJ(p - .006)) * -.09, (xJ(p + .006) - xJ(p - .006)) * -.03);
     if (sempit) K.setViewOffset(W, H, 0, H * sJ(p), W, H); else K.clearViewOffset();
     lentera.position.set(x + .5, 1.3, z - .8);
-    for (const [f, a, b] of tabirs) f(halus(a, b, p), t);
+    tabirs.forEach(([f, a, b], i) => { const v = halus(a, b, p); f(i ? v : .34 + .66 * v, t); }); // tabir pertama sedikit tersibak: isi lorong mengintip dari pintu
     for (const [o, a, b] of [[adi, .11, .22], [dian, .42, .54]]) { const v = halus(a, b, p); o.foto.material.color.setRGB(.5 + .5 * v, .36 + .64 * v, .24 + .76 * v); }
     adi.G.rotation.z = Math.sin(t * .7) * .006; dian.G.rotation.z = Math.sin(t * .7 + 1) * .006;
     const c = halus(.8, .9, p); S.fog.density = .034 * (1 - c); lentera.intensity = 46 + 40 * c; lampu.intensity = 80 * halus(.75, .84, p);
@@ -201,12 +217,12 @@ async function mulai() {
   };
   const putar = w => {
     if (!terlihat) { jalan = false; return; }
-    const r = bagian.getBoundingClientRect(), target = klem(-r.top / Math.max(1, r.height - H)), dt = klem((w - lalu) / 1000, 0, .05);
+    const r = bagian.getBoundingClientRect(), ov = tumpang(), target = klem((-r.top - ov) / Math.max(1, r.height - H - ov), -.02), dt = klem((w - lalu) / 1000, 0, .05);
     // Perangkat yang tersendat mendapat resolusi lebih rendah, bukan gerak yang patah
     if (!baru) { lambat += w - lalu; if (++hitung === 40) { if (lambat / 40 > 26 && rasio > 1) { rasio = Math.max(1, rasio - .35); atur(); } lambat = hitung = 0; } }
     lalu = w; p = baru ? target : p + (target - p) * (1 - Math.exp(-6 * dt)); baru = false; gambar(w); requestAnimationFrame(putar);
   };
-  await R.compileAsync(S, K); gambar(performance.now());
+  await R.compileAsync(S, K); if (batal()) { ro.disconnect(); R.dispose(); return; } gambar(performance.now());
   new IntersectionObserver(([e]) => { terlihat = e.isIntersecting; if (terlihat && !jalan) { jalan = baru = true; lalu = performance.now(); requestAnimationFrame(putar); } }).observe(bagian);
   kanvas.addEventListener('webglcontextlost', e => { e.preventDefault(); terlihat = false; polos(); });
   bagian.classList.add('im-siap');

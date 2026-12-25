@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id" class="tertutup">
+<head>
+<meta charset="utf-8">
+<title>Tabir songket Adi dan Dian</title>
+<meta name="claude:search" content="Undangan pernikahan digital berbahasa Indonesia. Tamu menyibak tabir dua kain songket, Melayu kuning dan Minangkabau merah marun, lalu berjalan menembus lorong pelaminan 3D untuk bertemu kedua mempelai, membaca surat untuk orang tua, waktu dan alamat acara, hitung mundur di atas talempong, galeri foto, amplop digital, dan buku ucapan, diiringi musik gambus. Disebut juga wedding invitation atau e-invitation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Pratinjau tautan di WhatsApp; ubah alamat ini bila hosting pindah -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramaabeng96.github.io/adi-dian/">
+<meta property="og:title" content="Undangan Pernikahan Adi &amp; Dian">
+<meta property="og:description" content="Minggu, 17 Januari 2027, Kota Padang. Dengan hormat kami mengundang Bapak/Ibu/Saudara/i.">
+<meta property="og:image" content="https://ramaabeng96.github.io/adi-dian/img/bagikan.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5c0b1a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&display=swap">
+<style>
+/* Gagasan: dua kain songket, Melayu (kuning) dan Minangkabau (marun), menjadi tabir yang disibak tamu,
+   lalu terus menemani halaman. Ukuran benang di layar: 2px per sel, satu motif pucuk rebung = 64px. */
+:root{color-scheme:light;--porselen:#eff3f1;--putih:#fcfdfb;--tinta:#33060f;--redup:#6b4a4e;--marun:#5c0b1a;--kunyit:#d69821;--emas:#f6d68a;
+--judul:'Aref Ruqaa','Amiri',Georgia,serif;--baca:'Alegreya',Georgia,serif;--tepi:max(24px,6vw)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--marun)}html.tertutup{overflow:hidden}
+body{margin:0;background:var(--porselen);color:var(--tinta);font:19px/1.55 var(--baca);font-variant-numeric:lining-nums;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,figure,ul,blockquote{margin:0;padding:0}h1,h2,h3{font-family:var(--judul);font-weight:400;text-wrap:balance}h1,h2,.orang q,.undang,.pantun,.nama{word-spacing:.12em}p{text-wrap:pretty}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+h2{font-size:clamp(38px,5.4vw,60px);line-height:1.12}
+button{font:inherit;color:inherit;cursor:pointer}
+.tombol{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 28px;border:0;border-radius:3px;background:var(--marun);color:#fff6e2;font:500 19px/1.2 var(--baca);text-decoration:none;transition:background .2s}
+.tombol:hover{background:#7d1226}.tombol.terang{background:var(--emas);color:var(--tinta)}.tombol.terang:hover{background:#ffe9b4}
+:focus-visible{outline:2px solid var(--marun);outline-offset:3px}.minang :focus-visible{outline-color:var(--emas)}h1:focus{outline:none}
+.melayu{background:var(--kunyit) url(img/polos-melayu.webp) 0 0/64px;color:var(--tinta)}
+.minang{background:var(--marun) url(img/polos-minang.webp) 0 0/64px;color:#fbeed5}
+.kain{height:152px;background:url(img/tepi-minang.webp) 50% 100%/64px 152px repeat-x}.melayu>.kain,.melayu .kain{background-image:url(img/tepi-melayu.webp)}
+.lis{height:40px;background:url(img/lis-minang.webp) 50% 0/32px 40px repeat-x}.lis.m{background-image:url(img/lis-melayu.webp)}
+.ruang{padding:clamp(76px,10vw,136px) var(--tepi)}.isi{max-width:1160px;margin:auto}
+[hidden]{display:none!important}
+/* Kain menenun dirinya dari kiri ke kanan mengikuti guliran; tanpa dukungan peramban, kain langsung utuh */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+.kain,.lis{animation:tenun linear both;animation-timeline:view();animation-range:entry 0% cover 42%}.penutup>.kain{animation-range:entry 0% entry 95%}
+@keyframes tenun{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Tabir */
+.tabir{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden}
+.tabir i{position:absolute;top:0;bottom:0;width:50.1%;background:url(img/kain-melayu.webp) 100% 100%/160px;transition:transform 2.6s cubic-bezier(.6,0,.2,1)}
+.tabir i+i{right:0;background:url(img/kain-minang.webp) 0 100%/80px}.tabir i:first-of-type{left:0}
+.tabir canvas{position:absolute;inset:0;width:100%;height:100%}.tabir.gl i{display:none}
+.terbuka i:first-of-type{transform:translateX(-101%)}.terbuka i+i{transform:translateX(101%)}
+.bayang{position:relative;width:min(340px,84vw);filter:drop-shadow(0 2px 1px #2a040a59) drop-shadow(0 20px 26px #2a040a80);transition:opacity .5s,transform .8s cubic-bezier(.5,0,.8,.4)}
+.kartu{padding:46px 24px 50px;text-align:center;background:var(--putih);
+--g:conic-gradient(from 150deg at 50% 0,#000 60deg,#0000 0);--h:conic-gradient(from -30deg at 50% 100%,#0000 60deg,#000 0);
+-webkit-mask:linear-gradient(#000 0 0) 0 50%/100% calc(100% - 27px) no-repeat,conic-gradient(from 150deg at 50% 0,#000 60deg,#0000 0) 50% 0/16px 14px repeat-x,conic-gradient(from -30deg at 50% 100%,#000 60deg,#0000 0) 50% 100%/16px 14px repeat-x;
+mask:linear-gradient(#000 0 0) 0 50%/100% calc(100% - 27px) no-repeat,conic-gradient(from 150deg at 50% 0,#000 60deg,#0000 0) 50% 0/16px 14px repeat-x,conic-gradient(from -30deg at 50% 100%,#000 60deg,#0000 0) 50% 100%/16px 14px repeat-x}
+.kartu .nama{font:700 58px/1.08 var(--judul);color:var(--marun)}.kartu .nama span{display:block}.kartu .nama small{display:block;font:400 32px/1 var(--judul);color:#a96a08}
+.kartu p{line-height:1.35;color:var(--redup)}.kartu .untuk{margin-top:22px}
+.kartu .tamu{margin:2px 0 22px;font-size:25px;line-height:1.2;color:var(--tinta);overflow-wrap:anywhere;text-wrap:balance}.kartu .panjang{font-size:21px}
+.kartu .tombol{width:100%}
+.terbuka .bayang{opacity:0;transform:translateY(34px)}.terbuka{pointer-events:none}
+
+/* Pembuka */
+.pembuka{position:relative;height:100svh;min-height:580px;overflow:hidden;background:#dfe7e5}
+.pembuka figure{position:absolute;inset:0;overflow:hidden}
+.pembuka img{width:100%;height:100%;object-fit:cover;object-position:39% 100%;transform-origin:40% 62%;transition:transform 5s cubic-bezier(.16,.7,.2,1)}
+.tertutup .pembuka img{transform:scale(1.22)}
+.pembuka figure::after{content:"";position:absolute;inset:0;background:linear-gradient(#eff3f1f5 0,#eff3f1e0 24%,#eff3f100 46%)}
+.pembuka .kata{position:relative;padding:7svh 20px 0;text-align:center}
+.pembuka h1{font-size:clamp(62px,min(19vw,11.5svh),112px);font-weight:700;line-height:.98;color:var(--marun)}
+.pembuka h1 span{display:block}.pembuka .kata p{margin-top:12px;font-size:22px;line-height:1.35}
+.pembuka .kain{display:none}
+.pembuka h1 span,.pembuka .kata p{transition:clip-path 1.6s cubic-bezier(.4,0,.2,1) 1.3s;clip-path:inset(-20% -5%)}.pembuka h1 span+span{transition-delay:1.9s}.pembuka .kata p{transition-delay:2.6s}
+.tertutup .pembuka h1 span,.tertutup .pembuka .kata p{clip-path:inset(-20% 105% -20% -5%)}
+@media (min-aspect-ratio:1/1){
+.pembuka{display:grid;grid-template-columns:1fr min(54%,82svh);background:var(--marun) url(img/polos-minang.webp) 0 0/64px;color:#fbeed5}
+.pembuka figure{position:relative;inset:auto;grid-column:2;grid-row:1}.pembuka figure::after{display:none}
+.pembuka .kata{grid-column:1;grid-row:1;align-self:center;padding:0 4vw 120px;text-align:left;justify-self:center}
+.pembuka h1{font-size:clamp(76px,min(11vw,22svh),190px);color:var(--emas)}.pembuka .kata p{font-size:26px}
+.pembuka .kain{display:block;position:absolute;left:0;bottom:0;right:min(54%,82svh);animation:none}}
+
+/* Ayat dan undangan */
+.ayat{text-align:center}.ayat .arab{max-width:900px;margin:auto;font:clamp(27px,4vw,42px)/2.15 'Amiri Quran','Amiri',serif;color:var(--marun)}
+.ayat blockquote{max-width:34em;margin:26px auto 0;font-style:italic}.ayat cite{display:block;margin-top:10px;font-style:normal;color:var(--redup)}
+.ayat .undang{max-width:22em;margin:clamp(56px,8vw,96px) auto 0;font:clamp(27px,3.6vw,40px)/1.45 var(--judul)}
+
+/* Mempelai */
+.pasangan{display:grid}
+.orang{display:flex;flex-direction:column}.orang .badan{flex:1;padding:clamp(44px,6vw,84px) var(--tepi) 40px;width:100%;max-width:620px;margin-inline:auto}
+.orang figure{padding:10px;background:url(img/kain-melayu.webp) 50% 50%/128px;box-shadow:0 22px 34px -14px #2a040a99}.minang.orang figure{background:url(img/kain-minang.webp) 50% 50%/64px}
+.orang figure{padding:28px}.orang img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+.orang h2{margin:34px 0 8px;font-size:clamp(34px,min(10vw,3.5vw + 24px),50px);font-weight:700}.minang.orang h2{color:var(--emas)}
+.orang p{font-size:21px;line-height:1.45}.orang a{display:inline-flex;align-items:center;min-height:44px}
+.orang q{display:block;margin-top:30px;font:27px/1.4 var(--judul);quotes:none;text-wrap:balance}.orang .asal{margin-top:6px;font-size:18px}
+@media (min-width:820px){.pasangan{grid-template-columns:1fr 1fr}}
+
+/* Lorong pelaminan 3D */
+.im-panggung{display:none}.im-hidup{height:720svh;background:#1a0308}.im-hidup .pasangan{display:none}
+.im-hidup .im-panggung{display:block;position:sticky;top:0;height:100svh;overflow:hidden;color:#fbeed5}
+.im canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}.im-siap canvas{opacity:1}
+.im-teks{position:absolute;isolation:isolate;visibility:hidden;opacity:0}.im-teks>*{clip-path:inset(-10% calc(100% - var(--s,0)*110%) -10% -5%)}
+.im-adi::before,.im-dian::before{content:"";position:absolute;z-index:-1;inset:-100vh -100vw -100vh -6vw;background:linear-gradient(90deg,#1a030800,#1a0308d9 11vw)}.im-dian::before{inset:-100vh -4vw -100vh -100vw;background:linear-gradient(270deg,#1a030800,#1a0308d9 11vw)}
+.im-teks h2{font-weight:700;color:var(--emas);margin-bottom:8px}.im-teks p{font-size:21px;line-height:1.45}.im-teks a{display:inline-flex;align-items:center;min-height:44px}
+.im-teks q{display:block;margin-top:14px;font:26px/1.35 var(--judul);word-spacing:.12em;quotes:none;text-wrap:balance}.im-teks .asal{margin-top:4px;font-size:18px}.im-teks :focus-visible{outline-color:var(--emas)}
+.im-awal{inset:auto 0 0;padding:120px var(--tepi) 13svh;text-align:center;background:linear-gradient(#1a030800,#1a0308d9 60%)}.im-awal p{max-width:16em;margin:auto;font:clamp(28px,4.4vw,54px)/1.25 var(--judul);word-spacing:.12em;text-wrap:balance}
+.im-adi,.im-dian{top:50%;width:min(36vw,460px);translate:0 -50%}.im-adi{left:55%}.im-dian{right:55%}.im-adi h2,.im-dian h2{font-size:clamp(44px,5.4vw,84px);line-height:1}
+.im-akhir{left:58%;top:50%;width:min(34vw,440px);translate:0 -50%;color:var(--tinta)}.im-akhir h2{font-size:clamp(34px,4.2vw,60px);color:var(--marun)}
+@media (max-aspect-ratio:19/20){.im-hidup{height:660svh}
+.im-adi,.im-dian,.im-akhir{inset:auto 0 0;width:auto;translate:none;padding:90px var(--tepi) max(26px,3.4svh);background:linear-gradient(#1a030800,#1a0308e6 26%,#1a0308f2)}
+.im-adi h2,.im-dian h2{font-size:clamp(34px,10.4vw,60px)}.im-teks p{font-size:19px;line-height:1.35}.im-teks q{margin-top:6px;font-size:22px}.im-teks .asal{font-size:16px}
+.im-akhir{background:linear-gradient(#dde7e500,#dde7e5f2 34%,#dde7e5)}.im-adi::before,.im-dian::before{display:none}}
+@media (max-aspect-ratio:19/20) and (max-height:640px){.im-teks .asal{display:none}.im-teks q{font-size:19px}.im-teks p{font-size:17px}}
+
+/* Surat */
+.surat{background:#dde7e5}
+.surat figure{position:relative}.surat img{width:100%}.surat .teks{padding:44px var(--tepi) 84px}
+.surat h2{margin-bottom:28px;color:var(--marun);font-weight:700}
+.surat .teks>p{max-width:23em;margin-top:26px;font-size:clamp(25px,2.6vw,33px);line-height:1.42}
+.surat ul{list-style:none;margin-top:44px;display:grid;gap:18px;font-size:20px;line-height:1.4}.surat li b{display:block;font-weight:500}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.surat .teks>p{animation:terang linear both;animation-timeline:view();animation-range:entry 20% cover 38%}@keyframes terang{from{opacity:.22}to{opacity:1}}}}
+@media (min-width:820px){.surat{display:grid;grid-template-columns:1fr min(50%,64svh + 12vw)}.surat figure{grid-column:2;grid-row:1}.surat img{position:sticky;top:0;height:100svh;object-fit:cover;object-position:30% 70%}
+.surat .teks{grid-row:1;padding:20svh 6vw;justify-self:center}.surat .teks>p{margin-top:9svh}.surat ul{margin-top:12svh}}
+
+/* Acara */
+.acara .isi{display:grid;gap:64px;align-items:center}
+.tanggal{display:flex;align-items:center;gap:20px;color:var(--emas);font-family:var(--judul)}
+.tanggal strong{font-size:clamp(150px,22vw,270px);line-height:.9;font-weight:700}.tanggal span{font-size:clamp(34px,4.4vw,54px);line-height:1.2}
+.acara h2{margin:18px 0 12px}.acara .rinci{font-size:22px;line-height:1.45;max-width:25em}.acara .rinci+.rinci{margin-top:16px}
+.arah{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:28px}.arah a:not(.tombol){display:inline-flex;align-items:center;min-height:44px}
+.talempong{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px;width:min(100%,440px);margin:auto;text-align:center}
+.gong{display:block;padding:0;border:0;background:none;font-size:22px;-webkit-tap-highlight-color:transparent}
+.gong b{display:grid;place-items:center;aspect-ratio:1;margin-bottom:10px;border-radius:50%;font:700 clamp(46px,13vw,66px)/1 var(--judul);font-variant-numeric:lining-nums tabular-nums;color:#3a1604;
+padding-bottom:.16em;background:linear-gradient(145deg,#fff3c499,#fff0 38%,#5a330a00 60%,#5a330a88),radial-gradient(circle closest-side,#f6d27c 0,#eec163 44%,#c98d2c 50%,#8f5a14 53%,#e2ae4c 57%,#cf9535 84%,#efc568 91%,#a66d1c 96%,#7c4b10 100%);
+box-shadow:0 14px 22px -6px #1c0207cc,inset -6px -10px 18px #3a160480,inset 5px 6px 10px #ffe9b066}
+.gong.pukul b{animation:pukul .9s ease-out}@keyframes pukul{0%{transform:scale(.965);filter:brightness(1.25)}30%{transform:scale(1.012)}100%{transform:none;filter:none}}
+.gong:focus-visible{outline-offset:8px;border-radius:12px}
+.kabar{font:34px/1.4 var(--judul);text-align:center}
+@media (min-width:900px){.acara .isi{grid-template-columns:1.25fr 1fr}}
+
+/* Galeri: satu bentangan panjang */
+.galeri{background:var(--putih);padding:clamp(76px,10vw,136px) 0}
+.atas{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--tepi) 32px}
+.atas div{display:flex;gap:8px}.bulat{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--marun);color:#fff6e2}.bulat:disabled{opacity:.3;cursor:default}
+.bentang{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--tepi);scroll-padding-inline:var(--tepi)}.bentang::-webkit-scrollbar{display:none}
+.bentang button{flex:none;padding:0;border:0;background:#dfe7e5;cursor:zoom-in;scroll-snap-align:start;overflow:hidden}
+.bentang img{height:min(74svh,118vw);width:auto;aspect-ratio:2/3;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}.bentang button:hover img{transform:scale(1.03)}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#2a040af7;color:#fbeed5}
+.rel{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rel::-webkit-scrollbar{display:none}
+.rel figure{flex:0 0 100%;display:grid;place-items:center;padding:64px 0;scroll-snap-align:center;scroll-snap-stop:always}.rel img{max-width:100%;max-height:calc(100dvh - 128px)}
+dialog>button{position:absolute!important}#tutup{top:8px;right:12px}#fotoLalu{bottom:8px;left:calc(50% - 88px)}#fotoLanjut{bottom:8px;left:calc(50% + 40px)}
+#nomor{position:absolute;bottom:18px;left:50%;translate:-50% 0}dialog :focus-visible{outline-color:var(--emas)}
+
+/* Tanda kasih */
+.kasih .isi{display:grid;gap:60px;align-items:center}.kasih .isi p+p{margin-top:14px}.kasih h2{margin-bottom:14px}.kasih .kado{font-size:21px}.kasih .kado .tombol{margin-top:22px}
+.amplop{position:relative;width:min(100%,460px);margin:auto;padding:0 20px;filter:drop-shadow(0 20px 22px #3a160480)}
+.amplop::before{content:"";position:absolute;inset:90px 0 0;background:#3f0712}
+.nota{position:relative;padding:32px 26px 150px;background:var(--putih)}.nota .no{margin:4px 0;font:700 clamp(34px,9vw,44px)/1.2 var(--judul);color:var(--marun)}.nota .tombol{margin-top:18px}
+.saku{position:relative;height:150px;margin:-104px -20px 0;background:url(img/tepi-minang.webp) 50% 100%/64px 152px;box-shadow:inset 0 1px #ffffff38,0 -6px 12px -4px #2a040a66}
+@media (min-width:860px){.kasih .isi{grid-template-columns:1fr 1fr;gap:80px}}
+
+/* Ucapan */
+.ucapan .isi{display:grid;gap:56px}.ucapan .isi:not(.ada){max-width:680px}
+.ucapan label{display:block;margin-top:26px}
+input,textarea{display:block;width:100%;padding:8px 2px 10px;border:0;border-bottom:1px solid #8c6a6e;border-radius:0;background:none;color:inherit;font:22px/1.4 var(--baca)}textarea{min-height:120px;resize:vertical}
+form .tombol{margin-top:28px}#status{margin-top:16px}#status a{display:flex;width:max-content;margin-top:12px}
+#daftar{list-style:none;display:grid;gap:28px;align-content:start}#daftar li{overflow-wrap:anywhere}#daftar p{font-size:23px;line-height:1.4;white-space:pre-line}#daftar cite{display:block;margin-top:4px;font-style:normal;color:var(--redup)}
+@media (min-width:860px){.ucapan .isi.ada{grid-template-columns:1.1fr 1fr;gap:80px}}
+
+/* Penutup */
+.penutup{display:grid}.penutup img{width:100%;height:min(140vw,92svh);object-fit:cover;object-position:50% 45%}
+.penutup .teks{padding:64px var(--tepi) 56px;text-align:center;align-self:center}
+.pantun{font:clamp(19px,min(5.7vw,1.4vw + 17px),36px)/1.6 var(--judul);color:var(--emas)}
+.penutup .terima{max-width:28em;margin:34px auto 0}.penutup .nama{margin:34px 0 18px;font:700 clamp(50px,7vw,92px)/1.1 var(--judul);color:var(--emas)}
+.penutup .kain{align-self:end}
+@media (min-width:860px){.penutup{grid-template:1fr auto/1fr 1fr}.penutup img{grid-row:1/3;height:100svh;position:sticky;top:0}.penutup .teks{grid-column:2}}
+
+#bunga{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
+#musik{transition:transform .35s,opacity .35s;position:fixed;right:14px;bottom:14px;z-index:10;box-shadow:0 0 0 1px #f6d68a,0 6px 14px #2a040a66}#musik:not([aria-pressed=true]) .bunyi{display:none}#musik[aria-pressed=true] .diam{display:none}
+#musik.sembunyi:not(:focus-visible){transform:translateY(76px);opacity:0}
+
+/* Ponsel: empat talempong sebaris agar tanggal dan hitung mundur terlihat bersama, tombol selebar ibu jari */
+@media (max-width:600px){
+.acara .isi{gap:44px}.talempong{grid-template-columns:repeat(4,1fr);gap:10px}.gong{font-size:18px}.gong b{margin-bottom:6px;font-size:min(8.4vw,38px);box-shadow:0 8px 14px -4px #1c0207cc,inset -3px -5px 10px #3a160466,inset 3px 3px 6px #ffe9b066}
+.arah .tombol,.nota .tombol,.kado .tombol,form .tombol{width:100%}
+.tombol{min-height:54px}}
+</style>
+</head>
+<body>
+<div class="tabir" id="tabir">
+  <i></i><i></i><canvas id="kain" aria-hidden="true"></canvas>
+  <div class="bayang"><div class="kartu">
+    <p class="nama"><span>Adi</span><small>dan</small><span>Dian</span></p>
+    <p class="untuk">Undangan pernikahan untuk</p>
+    <p class="tamu" id="tamu">Bapak/Ibu/Saudara/i</p>
+    <button class="tombol" id="buka" type="button">Buka undangan</button>
+  </div></div>
+</div>
+<noscript><style>html.tertutup{overflow:auto}.tabir,#musik{display:none}.tertutup .pembuka h1 span,.tertutup .pembuka .kata p{clip-path:none}</style></noscript>
+
+<main id="utama">
+<section class="pembuka" aria-label="Pembuka">
+  <figure><img src="img/pembuka.webp" width="1500" height="2068" alt="Adi dan Dian bergandengan tangan di depan jendela lengkung putih" fetchpriority="high"></figure>
+  <div class="kata"><h1 id="judul" tabindex="-1"><span>Adi</span> <span>&amp; Dian</span></h1><p>Minggu, 17 Januari 2027<br>Kota Padang</p></div>
+  <div class="kain"></div>
+</section>
+
+<section class="ruang ayat">
+  <p class="arab" lang="ar" dir="rtl">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+  <blockquote>Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.<cite>QS. Ar-Rum ayat 21</cite></blockquote>
+  <p class="undang">Dengan memohon rahmat dan ridha Allah&nbsp;SWT, kami mengundang Bapak/Ibu/Saudara/i ke akad dan resepsi pernikahan kami.</p>
+</section>
+
+<section class="im" id="mempelai" aria-label="Kedua mempelai">
+<div class="im-panggung" aria-live="off"><canvas aria-hidden="true"></canvas>
+  <div class="im-teks im-awal"><p>Izinkan kami memperkenalkan kedua mempelai</p></div>
+  <div class="im-teks im-adi" data-dari="0"></div><div class="im-teks im-dian" data-dari="1"></div>
+  <div class="im-teks im-akhir"><h2>Dua adat, satu pegangan</h2><p>Adi dari Melayu, Dian dari Minangkabau. Keduanya dibesarkan dengan pepatah yang sama.</p></div>
+</div>
+<div class="pasangan">
+  <article class="orang melayu"><div class="badan">
+    <figure><img src="img/adi.webp" width="864" height="1152" alt="Ruli Kurniadi mengenakan seragam upacara" loading="lazy"></figure>
+    <h2>Ruli Kurniadi</h2><p>Putra kedua dari Bapak&nbsp;Nurdiansyah dan Ibu&nbsp;Siti&nbsp;Zuraidah</p>
+    <a href="https://www.instagram.com/_neusdarx11_" target="_blank" rel="noopener">@_neusdarx11_</a>
+    <q>Adat bersendi syarak, syarak bersendi Kitabullah</q><p class="asal">Pegangan adat Melayu</p>
+  </div><div class="kain"></div></article>
+  <article class="orang minang"><div class="badan">
+    <figure><img src="img/dian.webp" width="864" height="1152" alt="Dian Rahmadani mengenakan gaun pengantin dan membawa buket mawar putih" loading="lazy"></figure>
+    <h2>Dian Rahmadani</h2><p>Putri kedua dari Bapak&nbsp;Ery&nbsp;Azhari dan Ibu&nbsp;Evi&nbsp;Eryani</p>
+    <a href="https://www.instagram.com/diannnra" target="_blank" rel="noopener">@diannnra</a>
+    <q>Adat basandi syarak, syarak basandi Kitabullah</q><p class="asal">Pegangan adat Minangkabau</p>
+  </div><div class="kain"></div></article>
+</div></section>
+<script>
+/* Teks lorong 3D disalin dari versi polos di atas; ubah di sana saja. Tanpa WebGL2 atau dengan gerak dikurangi, versi polos yang tampil. */
+{const im=document.querySelector('.im');for(const e of im.querySelectorAll('[data-dari]'))for(const n of im.querySelectorAll('.orang')[e.dataset.dari].querySelectorAll('.badan>:not(figure)'))e.append(n.cloneNode(true));
+let bisa=false;try{const g=document.createElement('canvas').getContext('webgl2');bisa=!!g;g?.getExtension('WEBGL_lose_context')?.loseContext()}catch{}
+if(bisa&&!matchMedia('(prefers-reduced-motion:reduce)').matches)im.classList.add('im-hidup')}
+</script>
+
+<section class="surat">
+  <figure><img src="img/bakti.webp" width="1400" height="2196" alt="Adi berlutut dan mencium tangan Dian" loading="lazy"></figure>
+  <div class="teks">
+    <h2>Untuk Ayah dan Ibu</h2>
+    <p>Tangan yang dulu menuntun langkah pertama kami, kini melepas kami berjalan berdua.</p>
+    <p>Terima kasih untuk doa yang tidak pernah kami dengar, dan lelah yang tidak pernah Ayah dan Ibu ceritakan.</p>
+    <p>Restui kami. Sejauh apa pun rumah kami nanti, jalan pulang selalu menuju Ayah dan Ibu.</p>
+    <ul><li><b>Bapak Nurdiansyah dan Ibu Siti Zuraidah</b>Orang tua Adi</li><li><b>Bapak Ery Azhari dan Ibu Evi Eryani</b>Orang tua Dian</li></ul>
+  </div>
+</section>
+
+<section class="minang">
+  <div class="lis"></div>
+  <div class="ruang acara"><div class="isi">
+    <div>
+      <p class="tanggal"><strong>17</strong><span>Januari<br>2027</span></p>
+      <h2>Akad dan resepsi</h2>
+      <p class="rinci">Minggu, pukul 08.00 WIB sampai selesai</p>
+      <p class="rinci">Rumah<br>Jl.&nbsp;Air&nbsp;Camar&nbsp;II No.&nbsp;13 RT&nbsp;03&nbsp;RW&nbsp;07, Padang&nbsp;Timur, Kota&nbsp;Padang, Sumatera&nbsp;Barat</p>
+      <p class="arah"><a class="tombol terang" href="https://www.google.com/maps/dir/?api=1&amp;destination=-0.9568636,100.3804269" target="_blank" rel="noopener">Petunjuk arah</a>
+      <a href="https://maps.app.goo.gl/jgV1nQSVcU3eZFof9" target="_blank" rel="noopener">Lihat foto jalan di lokasi</a>
+      <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Adi%20dan%20Dian&amp;dates=20270117T010000Z/20270117T010000Z&amp;details=Akad%20dan%20resepsi%2C%20pukul%2008.00%20WIB%20sampai%20selesai&amp;location=Jl.%20Air%20Camar%20II%20No.%2013%20RT%2003%20RW%2007%2C%20Padang%20Timur%2C%20Kota%20Padang%2C%20Sumatera%20Barat" target="_blank" rel="noopener">Simpan ke Google Kalender</a></p>
+    </div>
+    <div class="talempong" id="mundur" role="group" aria-label="Hitung mundur menuju acara, tiap talempong berbunyi bila disentuh">
+      <button class="gong" type="button" data-n="74"><b id="h">0</b>hari</button><button class="gong" type="button" data-n="76"><b id="j">00</b>jam</button>
+      <button class="gong" type="button" data-n="78"><b id="m">00</b>menit</button><button class="gong" type="button" data-n="81"><b id="d">00</b>detik</button>
+    </div>
+    <p class="kabar" id="kabar" hidden></p>
+  </div></div>
+  <div class="kain"></div>
+</section>
+
+<section class="galeri">
+  <div class="atas"><h2>Galeri foto</h2><div><button class="bulat" id="geserKiri" type="button" aria-label="Geser ke foto sebelumnya"></button><button class="bulat" id="geserKanan" type="button" aria-label="Geser ke foto berikutnya"></button></div></div>
+  <div class="bentang" id="bentang"></div>
+</section>
+<dialog id="lihat" aria-label="Galeri foto"><div class="rel" id="rel" tabindex="0"></div>
+  <button class="bulat" id="tutup" type="button" aria-label="Tutup galeri"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  <button class="bulat" id="fotoLalu" type="button" aria-label="Foto sebelumnya"></button><p id="nomor"></p><button class="bulat" id="fotoLanjut" type="button" aria-label="Foto berikutnya"></button>
+</dialog>
+
+<section class="melayu kasih"><div class="lis m"></div>
+  <div class="ruang"><div class="isi">
+    <div class="amplop"><div class="nota"><p>Transfer BCA</p><p class="no">0322543563</p><p>atas nama Dian Rahmadani</p><button class="tombol" type="button" data-salin="0322543563">Salin nomor rekening</button></div><div class="saku"></div></div>
+    <div class="kado"><h2>Tanda kasih</h2>
+      <p>Doa restu Anda sudah sangat berarti bagi kami. Jika ingin memberi hadiah, silakan lewat rekening ini atau kirim kado ke alamat berikut.</p>
+      <p>Jl.&nbsp;Air&nbsp;Camar&nbsp;II No.&nbsp;13 RT&nbsp;03&nbsp;RW&nbsp;07, Padang&nbsp;Timur, Kota&nbsp;Padang, Sumatera&nbsp;Barat</p>
+      <button class="tombol" type="button" data-salin="Jl. Air Camar II No. 13 RT 03 RW 07, Padang Timur, Kota Padang, Sumatera Barat">Salin alamat</button></div>
+  </div></div><div class="kain"></div>
+</section>
+
+<section class="ruang ucapan"><div class="isi" id="isiUcapan">
+  <form id="formUcapan" novalidate><h2>Ucapan dan doa</h2>
+    <label for="nama">Nama</label><input id="nama" maxlength="80" autocomplete="name">
+    <label for="pesan">Ucapan untuk Adi dan Dian</label><textarea id="pesan" maxlength="600"></textarea>
+    <button class="tombol" type="submit">Kirim ucapan</button><p id="status" role="status"></p></form>
+  <ul id="daftar" aria-label="Ucapan tamu" hidden></ul>
+</div></section>
+
+<footer class="penutup minang">
+  <img src="img/penutup.webp" width="1400" height="2100" alt="Adi dan Dian saling menatap di balik buket mawar putih" loading="lazy">
+  <div class="teks">
+    <p class="pantun">Kain songket benang bersulam,<br>dipakai mempelai di hari mulia.<br>Restu Tuan siang dan malam,<br>bekal kami seumur usia.</p>
+    <p class="terima">Kehadiran dan doa restu Bapak/Ibu/Saudara/i adalah kehormatan bagi kami. Terima kasih.</p>
+    <p class="nama">Adi &amp; Dian</p>
+    <p>Keluarga Bapak&nbsp;Nurdiansyah dan&nbsp;Ibu&nbsp;Siti&nbsp;Zuraidah</p><p>Keluarga Bapak&nbsp;Ery&nbsp;Azhari dan&nbsp;Ibu&nbsp;Evi&nbsp;Eryani</p>
+  </div>
+  <div class="kain"></div>
+</footer>
+</main>
+<button class="bulat" id="musik" type="button" aria-pressed="false" aria-label="Musik latar" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5v5h3.5L11 17.5v-13L6.500 8.500z"/><path class="bunyi" d="M14 8c1.500 1.800 1.500 4.200 0 6M16.500 5.500c3 3.200 3 7.800 0 11"/><path class="diam" d="M14 8.500l5 5M19 8.500l-5 5"/></svg></button>
+<audio id="lagu" src="audio/lagu.mp3" loop preload="none"></audio>
+<canvas id="bunga" aria-hidden="true"></canvas>
+
+<script>
+{
+const $=i=>document.getElementById(i),akar=document.documentElement,tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 08.00 WIB = 01.00 UTC. Bila tanggal berubah: ubah di sini, di pembuka, di acara, dan di tautan kalender.
+const MULAI=Date.UTC(2027,0,17,1),HARI_HABIS=Date.UTC(2027,0,17,17);
+const panah=(id,d)=>$(id).innerHTML=`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${d}"/></svg>`;
+for(const i of['geserKiri','fotoLalu'])panah(i,'M13 3l-7 7 7 7');for(const i of['geserKanan','fotoLanjut'])panah(i,'M7 3l7 7-7 7');
+
+/* Nama tamu: tambahkan #Bapak-Ahmad-dan-Keluarga (atau ?untuk=Bapak+Ahmad) di akhir tautan */
+const bacaTamu=()=>{let t=new URLSearchParams(location.search).get('untuk')||'';
+  if(!t)try{t=decodeURIComponent(location.hash.slice(1))}catch{t=''}
+  t=t.replace(/[-_+]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
+  $('tamu').textContent=t||'Bapak/Ibu/Saudara/i';$('tamu').classList.toggle('panjang',t.length>28);
+  if(t&&!$('nama').value)$('nama').value=$('nama').defaultValue=t};
+bacaTamu();addEventListener('hashchange',bacaTamu);
+
+/* Tabir songket: dua kain WebGL yang melipat ketika disibak. Emasnya berkilau mengikuti jari atau kursor. */
+const tabir=$('tabir');let bukaSejak=0,kainJalan=true;
+const mulaiKain=async()=>{
+  const cv=$('kain'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});if(!gl||tenang)return;
+  const muat=async s=>{const u=URL.createObjectURL(await(await fetch(s)).blob()),g=new Image;g.src=u;await g.decode();URL.revokeObjectURL(u);return g};
+  const g=await Promise.all([muat('img/pola-melayu.jpg'),muat('img/pola-minang.jpg')]);
+  const buat=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const p=gl.createProgram();
+  gl.attachShader(p,buat(gl.VERTEX_SHADER,`precision highp float;attribute vec2 a;uniform vec2 u;uniform float t,w,sisi;varying vec2 k,pos;varying float n,e;
+  void main(){float s=a.x,y=a.y;
+   e=clamp(t*1.3-(1.-y)*.3,0.,1.);e=e*e*(3.-2.*e);
+   float f=s*26.+y*1.3+sin(y*4.+w*.5)*.35;float A=mix(.10,.85,e);n=cos(f+w*.35)*A;
+   float d=(1.-s)*mix(1.,.13,e)+sin(f+w*.35)*mix(.0025,.012,e)*(1.-s);
+   d-=smoothstep(.72,1.,t)*.2;
+   float x=1.-d;y+=sin(f+w*.35)*mix(.0,.012,e)*(1.-y);
+   k=vec2(s*u.x/(u.y*.5),y);k.y=a.y;pos=vec2(sisi*x,y*2.-1.);gl_Position=vec4(pos.x,mix(-1.03,1.01,y),0.,1.);}`));
+  gl.attachShader(p,buat(gl.FRAGMENT_SHADER,`precision highp float;uniform sampler2D T;uniform vec3 sutra,emas;uniform vec2 c,u;uniform float sisi;varying vec2 k,pos;varying float n,e;
+  void main(){vec3 q=texture2D(T,vec2(k.x,1.-k.y)).rgb;float nx=n*sisi;
+   vec2 j=(c-pos)*vec2(u.x/u.y,.6);float dekat=exp(-dot(j,j)*1.1);
+   float terang=.66+.42*(nx*-.5+.5)-.30*e*abs(n);
+   float kilau=pow(max(0.,1.-abs(nx+j.x*.55+(q.b-.5)*.55)),7.);
+   vec3 A=sutra*(q.g*1.15)*(terang+.28*dekat);
+   vec3 B=emas*q.g*(1.02*terang+.75*kilau+.38*dekat)+vec3(1.,.93,.72)*kilau*dekat*.35*q.g;
+   vec3 o=mix(A,B,smoothstep(.2,.8,q.r));o*=1.-.18*dot(pos,pos)*.5;
+   gl_FragColor=vec4(o,1.);}`));
+  gl.linkProgram(p);gl.useProgram(p);
+  const NX=90,NY=30,v=[];for(let i=0;i<NX;i++)for(let j=0;j<NY;j++){const a=i/NX,b=(i+1)/NX,q=j/NY,r=(j+1)/NY;v.push(a,q,b,q,a,r,a,r,b,q,b,r)}
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+  const at=gl.getAttribLocation(p,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+  const tx=g.map(m=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,4);return t});
+  const U=n=>gl.getUniformLocation(p,n),uu=U('u'),ut=U('t'),uw=U('w'),us=U('sisi'),uc=U('c'),ua=U('sutra'),ue=U('emas');
+  const c=[-.3,.5],tuju=[-.3,.5];let sentuh=-9e9;
+  addEventListener('pointermove',e=>{sentuh=performance.now();tuju[0]=e.clientX/innerWidth*2-1;tuju[1]=1-e.clientY/innerHeight*2},{passive:true});
+  const ukur=()=>{const r=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*r;cv.height=innerHeight*r;gl.viewport(0,0,cv.width,cv.height)};ukur();addEventListener('resize',ukur);
+  const gambar=w=>{if(!kainJalan){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
+    if(w-sentuh>2500){tuju[0]=Math.sin(w/2300)*.9;tuju[1]=.35+Math.cos(w/3100)*.45}
+    c[0]+=(tuju[0]-c[0])*.05;c[1]+=(tuju[1]-c[1])*.05;
+    const t=bukaSejak?Math.min(1,(w-bukaSejak)/3000):0;
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(uu,cv.width/2,cv.height);gl.uniform1f(ut,t);gl.uniform1f(uw,w/1000);gl.uniform2f(uc,c[0],c[1]);
+    [[-1,[.90,.56,.05],[1.18,.98,.56]],[1,[.45,.045,.12],[1,.80,.42]]].forEach(([s,a,b],i)=>{gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.uniform1f(us,s);gl.uniform3fv(ua,a);gl.uniform3fv(ue,b);gl.drawArrays(gl.TRIANGLES,0,v.length/2)});
+    tabir.classList.add('gl');requestAnimationFrame(gambar)};
+  requestAnimationFrame(gambar)};
+mulaiKain().catch(()=>{});
+
+/* Bunga rampai: melati, kelopak mawar, dan beras kunyit; ditabur saat tabir terbuka dan saat ucapan terkirim */
+const bk=$('bunga'),bx=bk.getContext('2d');let kelopak=[],bungaJalan=false,lalu=0;
+const lukis=w=>{const dt=Math.min(.05,(w-lalu)/1000);lalu=w;const r=Math.min(devicePixelRatio||1,2);
+  if(bk.width!==innerWidth*r|0||bk.height!==innerHeight*r|0){bk.width=innerWidth*r|0;bk.height=innerHeight*r|0}
+  bx.setTransform(r,0,0,r,0,0);bx.clearRect(0,0,innerWidth,innerHeight);
+  kelopak=kelopak.filter(k=>k.y<innerHeight+30);
+  for(const k of kelopak){k.u+=dt;k.y+=k.v*dt;k.x+=Math.sin(k.u*k.a+k.f)*k.g*dt;
+    bx.save();bx.translate(k.x,k.y);bx.rotate(k.u*k.p+k.f);bx.scale(1,.35+.65*Math.abs(Math.cos(k.u*k.b+k.f)));bx.fillStyle=k.w;bx.beginPath();
+    if(k.j===2)bx.ellipse(0,0,k.s*.32,k.s*.13,0,0,7);else{const s=k.s;bx.moveTo(0,s*.6);bx.bezierCurveTo(-s*.75,s*.1,-s*.5,-s*.7,0,-s*(k.j?.42:.62));bx.bezierCurveTo(s*.5,-s*.7,s*.75,s*.1,0,s*.6)}
+    bx.fill();if(k.j===0){bx.strokeStyle='#b9a98c88';bx.lineWidth=.6;bx.stroke()}bx.restore()}
+  if(kelopak.length)requestAnimationFrame(lukis);else bungaJalan=false};
+const tabur=n=>{if(tenang)return;const A=Math.random;n=Math.round(n*Math.min(1.7,Math.max(1,innerWidth/700)));
+  for(let i=0;i<n;i++){const j=A()<.5?0:A()<.55?1:2;kelopak.push({j,x:A()*innerWidth,y:-20-A()*innerHeight*.55,v:j===2?190+A()*80:95+A()*70,s:j===2?13:11+A()*10,u:0,f:A()*6.28,a:.7+A(),g:j===2?6:18+A()*30,p:(A()-.5)*1.6,b:1+A()*1.6,w:j===0?(A()<.5?'#fffef8':'#f7f3e4'):j===1?(A()<.5?'#8e1830':'#b02b43'):'#e8a51c'})}
+  if(!bungaJalan){bungaJalan=true;lalu=performance.now();requestAnimationFrame(lukis)}};
+
+/* Musik */
+const lagu=$('lagu'),tm=$('musik');let mau=false;
+const tandaMusik=()=>tm.setAttribute('aria-pressed',String(!lagu.paused));
+lagu.onplay=lagu.onpause=tandaMusik;
+const putar=()=>{mau=true;lagu.volume=0;lagu.play().then(()=>{const a=performance.now();(function naik(){const k=Math.min(1,(performance.now()-a)/2500);lagu.volume=k;if(k<1&&!lagu.paused)requestAnimationFrame(naik)})()}).catch(()=>{mau=false;tandaMusik()})};
+tm.onclick=()=>{if(lagu.paused)putar();else{mau=false;lagu.pause()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lagu.pause();else if(mau)putar()});
+
+$('utama').inert=true;
+$('buka').onclick=()=>{
+  if(bukaSejak)return;bukaSejak=performance.now();tabir.classList.add('terbuka');akar.classList.remove('tertutup');$('utama').inert=false;tm.hidden=false;
+  $('judul').focus({preventScroll:true});putar();setTimeout(()=>tabur(46),900);
+  setTimeout(()=>{kainJalan=false;tabir.remove()},tenang?0:3100)};
+
+/* Tombol musik menepi saat tamu membaca ke bawah, kembali saat menggulir ke atas */
+let yLalu=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-yLalu)<6)return;tm.classList.toggle('sembunyi',y>yLalu&&y>innerHeight*.5);yLalu=y},{passive:true});
+
+/* Talempong hitung mundur */
+let ac;const bunyi=n=>{try{ac??=new(self.AudioContext||self.webkitAudioContext)();ac.resume();const f=440*2**((n-69)/12),t=ac.currentTime;
+  for(const[k,v,d]of[[1,.2,1.8],[2.01,.07,.9],[2.93,.035,.5],[4.2,.015,.3]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}}catch{}};
+const pukul=b=>{b.classList.remove('pukul');void b.offsetWidth;b.classList.add('pukul')};
+document.querySelectorAll('.gong').forEach(b=>b.onclick=()=>{bunyi(+b.dataset.n);pukul(b)});
+const dua=n=>String(n).padStart(2,'0');
+const isi=(id,v)=>{const e=$(id);if(e.textContent!==v){e.textContent=v;if(!tenang&&id!=='d')pukul(e.parentNode)}};
+const detak=()=>{const s=Math.floor((MULAI-Date.now())/1000);
+  if(s>0){isi('h',String(Math.floor(s/86400)));isi('j',dua(Math.floor(s/3600)%24));isi('m',dua(Math.floor(s/60)%60));isi('d',dua(s%60));return}
+  $('mundur').hidden=true;$('kabar').hidden=false;$('kabar').textContent=Date.now()<HARI_HABIS?'Hari ini kami menikah. Sampai bertemu di rumah.':'Acara telah berlangsung. Terima kasih atas doa dan kehadiran Anda.'};
+detak();setInterval(detak,1000);
+
+/* Galeri */
+const foto=['Dian menatap Adi yang duduk merangkulnya','Adi dan Dian berdiri berdampingan','Dian bersandar di bahu Adi','Dian bersimpuh dengan gaun terbentang, Adi duduk di belakangnya','Adi mencium tangan Dian','Adi berlutut dan mencium tangan Dian','Adi dan Dian bergandengan di depan jendela lengkung'];
+const bentang=$('bentang'),rel=$('rel');
+bentang.innerHTML=foto.map((a,i)=>`<button type="button" data-i="${i}" aria-label="Perbesar foto: ${a}"><img src="img/galeri-${i+1}.webp" srcset="img/galeri-${i+1}.webp 760w,img/galeri-${i+1}-besar.webp 1400w" sizes="(min-width:700px) 50svh,79vw" width="760" height="1140" alt="${a}" loading="lazy"></button>`).join('');
+rel.innerHTML=foto.map((a,i)=>`<figure><img src="img/galeri-${i+1}-besar.webp" alt="${a}" loading="lazy"></figure>`).join('');
+const gulir=tenang?'auto':'smooth',langkah=()=>bentang.children[1].offsetLeft-bentang.children[0].offsetLeft;
+const batas=()=>{$('geserKiri').disabled=bentang.scrollLeft<8;$('geserKanan').disabled=bentang.scrollLeft>bentang.scrollWidth-bentang.clientWidth-8};
+bentang.addEventListener('scroll',batas,{passive:true});batas();addEventListener('resize',batas);
+$('geserKiri').onclick=()=>bentang.scrollBy({left:-langkah(),behavior:gulir});$('geserKanan').onclick=()=>bentang.scrollBy({left:langkah(),behavior:gulir});
+const kini=()=>Math.round(rel.scrollLeft/rel.clientWidth),geser=(i,b)=>rel.scrollTo({left:i*rel.clientWidth,behavior:b||gulir});
+const tandai=()=>{const i=kini();$('nomor').textContent=`${i+1}/${foto.length}`;$('fotoLalu').disabled=i<1;$('fotoLanjut').disabled=i>foto.length-2};
+bentang.onclick=e=>{const b=e.target.closest('button');if(!b)return;$('lihat').showModal();geser(+b.dataset.i,'instant');tandai()};
+rel.addEventListener('scroll',tandai,{passive:true});
+$('fotoLalu').onclick=()=>geser(kini()-1);$('fotoLanjut').onclick=()=>geser(kini()+1);$('tutup').onclick=()=>$('lihat').close();
+$('lihat').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();geser(kini()+(e.key==='ArrowLeft'?-1:1))}});
+
+/* Salin */
+document.querySelectorAll('[data-salin]').forEach(b=>{const asli=b.textContent;b.onclick=async()=>{
+  let ok=true;try{await navigator.clipboard.writeText(b.dataset.salin)}catch{ok=false}
+  b.textContent=ok?'Tersalin':'Tekan lama teksnya untuk menyalin';setTimeout(()=>b.textContent=asli,2200)}});
+
+/* Ucapan: tersimpan di halaman bila penyimpanan tersedia, selain itu lewat WhatsApp */
+let db=null;
+const tampil=snap=>{const u=$('daftar');u.replaceChildren(...snap.docs.map(s=>{const v=s.data()||{},li=document.createElement('li'),p=document.createElement('p'),c=document.createElement('cite');
+    p.textContent=String(v.pesan||'');c.textContent=String(v.nama||'');li.append(p,c);return li}));
+  u.hidden=snap.empty;$('isiUcapan').classList.toggle('ada',!snap.empty)};
+Promise.resolve(self.claude?.use?.('db')).then(d=>{db=d||null;db?.collection('ucapan').orderBy('waktu','desc').limit(200).onSnapshot(tampil,()=>{})}).catch(()=>{});
+$('formUcapan').onsubmit=async e=>{
+  e.preventDefault();const nama=$('nama').value.trim(),pesan=$('pesan').value.trim(),st=$('status');
+  if(!nama||!pesan){st.textContent=nama?'Tulis ucapannya dulu.':'Isi nama Anda dulu.';(nama?$('pesan'):$('nama')).focus();return}
+  const kirim=e.target.querySelector('.tombol');kirim.disabled=true;st.textContent='Mengirim ucapan';let ok=false;
+  if(db)try{await db.collection('ucapan').add({nama,pesan,waktu:Date.now()});ok=true}catch{}
+  kirim.disabled=false;
+  if(ok){st.textContent='Ucapan terkirim. Terima kasih.';$('pesan').value='';tabur(34);return}
+  const a=document.createElement('a');a.className='tombol';a.target='_blank';a.rel='noopener';a.textContent='Kirim lewat WhatsApp';
+  a.href='https://wa.me/?text='+encodeURIComponent(`Untuk Adi dan Dian,\n\n${pesan}\n\n${nama}`);
+  st.replaceChildren('Ucapan Anda siap dikirim. Pilih Adi atau Dian di WhatsApp.',a)};
+}
+</script>
+<script type="module" src="js/lorong.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

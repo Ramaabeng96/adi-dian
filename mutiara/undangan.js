@@ -15,47 +15,42 @@ const kartu=$('gambarKartu'),pilihKartu=()=>{const s=kartu.clientWidth/kartu.cli
 const lagu=$('lagu'),tm=$('musik');let mau=false;
 lagu.onplay=lagu.onpause=()=>tm.setAttribute('aria-pressed',String(!lagu.paused));
 const putar=()=>{mau=true;lagu.volume=0;lagu.play().then(()=>{const a=performance.now();(function naik(){const k=Math.min(1,(performance.now()-a)/2500);lagu.volume=k;if(k<1&&!lagu.paused)requestAnimationFrame(naik)})()}).catch(()=>{mau=false})};
-const kotak=$('putar');kotak.querySelector('button').onclick=()=>{mau=false;lagu.pause();const f=document.createElement('iframe');f.title='Urang Lalok Ayah Batanggang di YouTube';f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
-  f.src='https://www.youtube-nocookie.com/embed/'+kotak.dataset.yt+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1';kotak.replaceChildren(f);f.focus()};
-tm.onclick=()=>{if(lagu.paused){kotak.querySelector('iframe')?.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":[]}','*');putar()}else{mau=false;lagu.pause()}};
+tm.onclick=()=>{if(lagu.paused)putar();else{mau=false;lagu.pause()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)lagu.pause();else if(mau)putar()});
 
 /* Membuka undangan: segel, pita, amplop, lalu kamera maju ke kartu (img/buka.mp4) */
 $('utama').inert=true;scrollTo(0,0);history.scrollRestoration='manual';let dibuka=false;
+const siapkanFilm=()=>{if(!dibuka&&!tenang){$('film').preload='auto';$('film').load()}};if(document.readyState==='complete')siapkanFilm();else addEventListener('load',siapkanFilm); // sampul tampil dulu, video menyusul
 $('bungkus').onclick=async()=>{if(dibuka)return;dibuka=true;putar();const b=$('bungkus'),v=$('film');b.classList.add('buka');
   if(!tenang)await new Promise(selesai=>{let maju=0;v.onended=v.onerror=selesai;v.onplaying=()=>b.classList.add('main');v.ontimeupdate=()=>{maju=performance.now()};
     const mulai=performance.now(),jaga=setInterval(()=>{if(performance.now()-Math.max(maju,mulai)>7000){clearInterval(jaga);selesai()}},500);v.play().catch(selesai)}); // jaringan macet: langsung ke kartu
   b.classList.add('usai');akar.classList.remove('tertutup');$('utama').inert=false;tm.hidden=false;$('judul').focus({preventScroll:true});mulaiSlide();await jeda(tenang?0:850);b.remove()};
 
-/* ===== Perpindahan slide. Gulir tetap asli; yang diatur hanya bentuk bukaan. o = lebar lis mutiara ===== */
-const px=n=>n.toFixed(1)+'px',poli=a=>`polygon(${a.map(([x,y])=>px(x)+' '+px(y)).join()})`,deret=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
-const BENTUK={
-  ketupat:(e,W,H,o)=>{const w=W*e*1.02+o,h=H*e*1.02+o*1.6;return poli([[W/2,H/2-h],[W/2+w,H/2],[W/2,H/2+h],[W/2-w,H/2]])},
-  oval:(e,W,H,o)=>`ellipse(${px(W*.72*e+o)} ${px(H*.72*e+o)} at ${px(W/2)} ${px(H/2)})`,
-  pintu:(e,W,H,o)=>{const s=Math.max(0,W/2*(1-e**.6)-o),r=Math.min(W/2,W*.9*(1-e**3));return `inset(${px(H*(1-e)-o)} ${px(s)} calc(100% - ${px(H)}) ${px(s)} round ${px(r)} ${px(r)} 0 0)`},
-  tirai:(e,W,H,o)=>{const s=W/2*(1-e)-o;return poli([...deret(24,t=>[s+Math.sin(t*9)*7*(1-e)+(1-t)*W*.10*(1-e),t*H]),...deret(24,t=>[W-s-Math.sin((1-t)*9)*7*(1-e)-t*W*.10*(1-e),(1-t)*H])])},
-  kipas:(e,W,H,o)=>{const R=Math.hypot(W/2,H)*1.09*e+o;return poli([[W/2,H+40],...deret(110,t=>{const a=Math.PI*(1.08-t*1.16),r=R*(1+.045*Math.abs(Math.sin(a*8))-.045);return[W/2+Math.cos(a)*r,H-Math.sin(a)*r]})])},
-  serong:(e,W,H,o)=>{const d=(W+H*.6)*1.12*e+o;return poli([[-20,-20],...deret(40,t=>{const y=t*H*1.1-20;return[d-y*.6+Math.sin(t*8+e*3)*16*(1-e),y]}),[-20,H*1.1]])},
-  amplop:(e,W,H,o)=>{const b=H*1.42*e+o*1.3,a=b-H*.38;return poli([[0,-1],[W,-1],[W,a],[W*.53,b-8],[W/2,b],[W*.47,b-8],[0,a]])},
-  ombak:(e,W,H,o)=>poli([...deret(48,t=>[t*W,H*1.05*(1-e)-o+Math.sin(t*6.3+e*7)*H*.045*(1-e)+Math.sin(t*12+e*4)*H*.015*(1-e)]),[W,H+20],[0,H+20]])
-};
+/* ===== Perpindahan slide: slide lama larut ke latar slide baru, lalu isi slide baru muncul sambil naik sedikit. Gulir tetap asli. ===== */
 const slides=[...document.querySelectorAll('.slide')];
+const halus=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+const pasangAlas=el=>{const a=document.createElement('div'),i=document.createElement('i'),g=getComputedStyle(el.querySelector('.isi'));a.className='alas-slide';for(const k of['backgroundColor','backgroundImage','backgroundPosition'])i.style[k]=g[k];i.style.backgroundSize='cover';a.append(i);el.prepend(a);return i};
 const mulaiSlide=()=>{
   if(tenang){document.querySelectorAll('.m').forEach(e=>e.classList.add('ada'));return}
   akar.classList.add('luwes');
-  const S=slides.map((el,i)=>{const s={el,isi:el.querySelector('.isi'),b:BENTUK[el.dataset.buka],p:-1};if(i){const l=document.createElement('div');l.className='lis';l.innerHTML='<i></i>';el.prepend(l);s.lis=l.firstChild}return s});
+  const S=slides.map((el,i)=>({el,isi:el.querySelector('.isi'),alas:i?pasangAlas(el):null,kilau:el.querySelector('.kilau'),foto:el.querySelector('.isi>figure:first-child img'),t:0,p:-1}));
   const ukurT=new ResizeObserver(d=>{for(const{target:t}of d)t.style.setProperty('--t',t.offsetHeight+'px');minta()});
   const lihat=new IntersectionObserver(d=>{for(const e of d)if(e.isIntersecting){lihat.unobserve(e.target);e.target.classList.add('ada')}},{rootMargin:'0px 0px -10% 0px'});
-  let antre=false;const minta=()=>{if(!antre){antre=true;requestAnimationFrame(gambarSlide)}};
+  let antre=false,lalu=0;const minta=()=>{if(!antre){antre=true;requestAnimationFrame(gambarSlide)}};
   const alat=document.createElement('div');alat.style.cssText='position:absolute;visibility:hidden;width:1px;height:var(--v)';document.body.append(alat);
-  function gambarSlide(){antre=false;const H=alat.offsetHeight,W=$('utama').clientWidth,R=H*.75,top=S.map(s=>s.el.getBoundingClientRect().top);
-    S.forEach((s,i)=>{const p=i?Math.min(1,Math.max(0,-top[i]/R)):1;
-      if(p>.45&&!s.aktif){s.aktif=true;s.el.querySelectorAll('.m').forEach(e=>lihat.observe(e))}
-      if(top[i]<H&&top[i]>-s.el.offsetHeight){s.el.style.setProperty('--g',(((scrollY/H)*.55)%1).toFixed(3));s.el.style.setProperty('--s',Math.min(1,Math.max(0,-top[i]/H-.75)).toFixed(3))}
-      if(!i||p===s.p)return;s.p=p;const e=p*p*(3-2*p);s.el.style.setProperty('--p',e.toFixed(3));
-      s.isi.style.visibility=p?'visible':'hidden';s.isi.style.clipPath=p>=1?'none':s.b(e,W,H,0);
-      s.lis.style.visibility=p&&p<1?'visible':'hidden';s.lis.style.clipPath=s.b(e,W,H,10*Math.min(1,p*8)*Math.min(1,(1-p)*8))})}
-  S.forEach(s=>ukurT.observe(s.el));addEventListener('scroll',minta,{passive:true});addEventListener('resize',minta);gambarSlide()};
+  function gambarSlide(kini){antre=false;const H=alat.offsetHeight,R=H*.75,dt=Math.min(300,kini-lalu||16);lalu=kini;const top=S.map(s=>s.el.getBoundingClientRect().top),lembut=1-Math.exp(-dt/90);let lagi=false;
+    S.forEach((s,i)=>{const t=i?Math.min(1,Math.max(0,-top[i]/R)):1;
+      if(t>.45&&!s.aktif){s.aktif=true;s.el.querySelectorAll('.m').forEach(e=>lihat.observe(e))}
+      if(top[i]<H&&top[i]>-s.t){if(s.kilau)s.kilau.style.setProperty('--g',(((scrollY/H)*.55)%1).toFixed(3));if(s.foto&&s.el.classList.contains('s-penutup'))s.foto.style.transform=`translateY(${(-10*Math.min(1,Math.max(0,-top[i]/H-.75))).toFixed(2)}%)`}
+      if(!i)return;let p=s.p<0?t:s.p+(t-s.p)*lembut;if(Math.abs(t-p)<.003)p=t;else lagi=true;if(p===s.p)return;s.p=p;const e=halus((p-.45)/.55),g=s.isi.style,v=s.alas.style;v.opacity=halus(p/.55).toFixed(3);v.visibility=p>0&&p<1?'visible':'hidden';
+      if(e<=0){g.visibility='hidden';g.willChange='';return}
+      if(!s.tutup)g.visibility='visible';g.pointerEvents=p>.75?'':'none';
+      if(p>=1){g.opacity=g.transform=g.willChange=''}else{g.willChange='opacity,transform';g.opacity=e.toFixed(3);g.transform=`translate3d(0,${((1-e)*30).toFixed(1)}px,0)`}});
+    S.forEach((s,i)=>{const tutup=S[i+1]?.p>=1;if(tutup!==!!s.tutup){s.tutup=tutup;s.isi.style.visibility=tutup?'hidden':i&&s.p<=.45?'hidden':'visible'}}); // slide yang sudah tertutup penuh tidak ikut digambar
+    if(lagi)minta()}
+  S.forEach(s=>{s.t=s.el.offsetHeight;ukurT.observe(s.el)});addEventListener('scroll',minta,{passive:true});addEventListener('resize',()=>{S.forEach(s=>s.t=s.el.offsetHeight);minta()});gambarSlide(performance.now());
+  /* Bingkai 3D baru dimuat saat slide berbingkai sudah dekat; sebelum itu gambarnya yang tampil */
+  const dekat=new IntersectionObserver(d=>{if(d.some(e=>e.isIntersecting)){dekat.disconnect();import('./js/mutiara.js?v=4').catch(()=>{})}},{rootMargin:'60% 0px'});document.querySelectorAll('[data-mutiara]').forEach(e=>dekat.observe(e))};
 if(!('IntersectionObserver'in self))akar.classList.remove('js');
 let yLalu=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-yLalu)<6)return;tm.classList.toggle('sembunyi',y>yLalu&&y>innerHeight*.5);yLalu=y},{passive:true});
 

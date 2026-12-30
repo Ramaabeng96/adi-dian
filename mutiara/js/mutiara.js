@@ -1,9 +1,8 @@
 /* Bingkai mutiara: relief melati yang disinari langsung, sehingga pelanginya bergerak saat halaman digulir atau ponsel dimiringkan.
-   Tanpa WebGL, gambar <img> biasa yang tampil. */
+   Gambar biasa selalu ada di bawahnya, jadi tanpa WebGL atau di ponsel lambat bingkainya tetap tampil. Dimuat oleh undangan.js. */
 import * as THREE from './three.module.min.js';
 const daftar=[...document.querySelectorAll('[data-mutiara]')],akar=new URL('../img/',import.meta.url).href;
-const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const r=new THREE.WebGLRenderer({alpha:true,antialias:false,preserveDrawingBuffer:true});r.toneMapping=THREE.NoToneMapping;r.setClearColor(0,0);r.setPixelRatio(1);
+const r=new THREE.WebGLRenderer({alpha:true,antialias:false,preserveDrawingBuffer:true,powerPreference:'low-power'});r.toneMapping=THREE.NoToneMapping;r.setClearColor(0,0);r.setPixelRatio(1);
 /* Studio: satu softbox besar, dua strip, pantulan hangat dari bawah */
 const studioHDRI=(()=>{const s=new THREE.Scene(),papan=(w,h,x,y,z,c,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);s.add(m)};
   s.add(new THREE.Mesh(new THREE.SphereGeometry(20,24,16),new THREE.MeshBasicMaterial({color:new THREE.Color('#e6dfd8').multiplyScalar(.60),side:1})));
@@ -33,13 +32,20 @@ const buat=async nama=>{const p=await pecah(nama),s=new THREE.Scene(),a=p.h/p.w,
     map:p.warna,aoMap:p.orm,aoMapIntensity:1,metalnessMap:p.orm,metalness:1,roughnessMap:p.orm,clearcoatNormalMap:p.floralNormal,transparent:true});
   if(nama==='piagam')pearl.color.set('#f3ebe8');
   s.add(new THREE.Mesh(new THREE.PlaneGeometry(1,1),pearl));const l=new THREE.DirectionalLight('#fffdfb',1.6);l.position.set(-2.2,2.6,2);s.add(l);return{...p,s,l,m:pearl}};
-const adegan={};let miring=0,arah=0;
-const lukis=k=>{const b=k.el.getBoundingClientRect(),f=(b.top+b.height/2)/innerHeight-.5,q=adegan[k.nama],W=Math.min(q.w,Math.round(b.width*Math.min(devicePixelRatio||1,2.5))),H=Math.round(W*q.h/q.w);if(!W)return;
-  if(k.c.width!==W){k.c.width=W;k.c.height=H}r.setSize(W,H,false);const g=tenang?0:f*1.5+arah;q.m.envMapRotation.set(tenang?0:miring-f*.35,g,0);q.l.position.set(-2.2-g*1.6,2.6+f,2);r.render(q.s,kam);k.x.clearRect(0,0,W,H);k.x.drawImage(r.domElement,0,0)};
-const K=[];let antre=false;const minta=()=>{if(!antre){antre=true;requestAnimationFrame(()=>{antre=false;for(const k of K)if(k.tampak)lukis(k)})}};
-const io=new IntersectionObserver(d=>{for(const e of d){const k=K.find(k=>k.el===e.target);k.tampak=e.isIntersecting}minta()},{rootMargin:'15%'});
-for(const nama of new Set(daftar.map(e=>e.dataset.mutiara)))adegan[nama]=await buat(nama);
-for(const el of daftar){const c=document.createElement('canvas');c.className='mutiara-hidup';c.setAttribute('aria-hidden','true');const k={el,c,x:c.getContext('2d'),nama:el.dataset.mutiara};el.append(c);K.push(k);lukis(k);el.classList.add('hidup');io.observe(el)}
-if(!tenang){addEventListener('scroll',minta,{passive:true});addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){arah=(e.clientX/innerWidth-.5)*.8;miring=(e.clientY/innerHeight-.5)*.4;minta()}},{passive:true});
-  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;arah=Math.max(-1,Math.min(1,e.gamma/45));miring=Math.max(-.6,Math.min(.6,(e.beta-45)/80));minta()})}
-addEventListener('resize',minta);self.mutiaraSiap=true;
+const adegan={},K=[];let miring=0,arah=0,antre=false,akhir=0,lambat=0,beku=false;
+const lukis=k=>{const b=k.el.getBoundingClientRect(),f=beku?0:(b.top+b.height/2)/innerHeight-.5,q=adegan[k.nama],W=Math.min(q.w,Math.round(k.el.offsetWidth*Math.min(devicePixelRatio||1,1.75))),H=Math.round(W*q.h/q.w);if(!W)return;
+  if(k.c.width!==W){k.c.width=W;k.c.height=H}r.setSize(W,H,false);const g=f*1.5+arah;q.m.envMapRotation.set(miring-f*.35,g,0);q.l.position.set(-2.2-g*1.6,2.6+f,2);r.render(q.s,kam);k.x.clearRect(0,0,W,H);k.x.drawImage(r.domElement,0,0);k.jadi=true};
+/* Paling banyak 30 gambar per detik, hanya bingkai yang terlihat. Bila ponsel tidak sanggup, gambar terakhir dipertahankan. */
+const minta=()=>{if(!antre&&!beku){antre=true;requestAnimationFrame(putaran)}};
+const putaran=t=>{if(t-akhir<30){requestAnimationFrame(putaran);return}antre=false;akhir=t;const a=performance.now();let n=0;for(const k of K)if(k.tampak&&k.isi.style.visibility!=='hidden'){lukis(k);n++}
+  if(n)requestAnimationFrame(()=>{const d=performance.now()-a;lambat=d>70?lambat+2:d>40?lambat+1:Math.max(0,lambat-1);if(lambat>9&&!beku){beku=true;arah=miring=0;K.forEach(lukis)}})};
+const siapkan=async k=>{if(k.c)return;k.c=document.createElement('canvas');k.c.className='mutiara-hidup';k.c.setAttribute('aria-hidden','true');k.x=k.c.getContext('2d');adegan[k.nama]=await(muatan[k.nama]??=buat(k.nama));k.el.append(k.c);K.push(k);lukis(k);k.el.classList.add('hidup');minta()};
+const muatan={},semua=daftar.map(el=>({el,isi:el.closest('.isi'),nama:el.dataset.mutiara}));
+const io=new IntersectionObserver(d=>{for(const e of d)semua.find(k=>k.el===e.target).tampak=e.isIntersecting;minta()},{rootMargin:'5%'});
+const dekat=new IntersectionObserver(d=>{for(const e of d)if(e.isIntersecting){dekat.unobserve(e.target);siapkan(semua.find(k=>k.el===e.target)).catch(()=>{})}},{rootMargin:'60% 0px'});
+for(const k of semua){io.observe(k.el);dekat.observe(k.el)}
+r.domElement.addEventListener('webglcontextlost',()=>{beku=true;for(const k of K)k.el.classList.remove('hidup')});
+addEventListener('scroll',minta,{passive:true});addEventListener('resize',minta);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){arah=(e.clientX/innerWidth-.5)*.8;miring=(e.clientY/innerHeight-.5)*.4;minta()}},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;const a=Math.max(-1,Math.min(1,e.gamma/45)),m=Math.max(-.6,Math.min(.6,(e.beta-45)/80));if(Math.abs(a-arah)+Math.abs(m-miring)<.015)return;arah=a;miring=m;minta()});
+self.mutiaraSiap=true;

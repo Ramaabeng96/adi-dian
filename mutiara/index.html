@@ -12,8 +12,8 @@
 <meta property="og:locale" content="id_ID"><meta name="theme-color" content="#efe3d8">
 <link rel="icon" href="img/segel-mutiara.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="gaya.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="gaya.css?v=4">
 <script>document.documentElement.classList.add('js','tertutup')</script>
 </head>
 <body>
@@ -28,7 +28,6 @@
   <symbol id="i-salin" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
   <symbol id="i-cek" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-kado" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.500 8a2.500 2.500 0 0 1 0-5C11 3 12 8 12 8s1-5 4.500-5a2.500 2.500 0 0 1 0 5"/></symbol>
-  <symbol id="i-putar" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
   <symbol id="i-kirim" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
   <symbol id="i-kiri" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-kanan" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-tutup" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
   <symbol id="i-pita" viewBox="0 0 32 20"><path d="M16 8C11 1 3 1 3 6s8 5 13 2c5 3 13 3 13-2s-8-5-13 2zM15 9c-1 4-4 7-7 9M17 9c1 4 4 7 7 9"/></symbol>
@@ -39,7 +38,7 @@
 
 <div class="bungkus" id="bungkus">
   <img src="img/buka-awal.webp" alt="Amplop undangan berelief melati, diikat pita satin dan segel lilin berinisial R dan D" fetchpriority="high">
-  <video id="film" src="img/buka.mp4" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video id="film" src="img/buka.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="alamatkan"><div class="kepada"><p>Kepada Yth.</p><p class="tamu" id="tamu">Bapak/Ibu/Saudara/i</p></div>
   <button class="tombol" id="buka" type="button">Buka undangan</button></div>
 </div>
@@ -59,45 +58,45 @@
   </div>
 </section>
 
-<section class="slide s-ayat" data-buka="ketupat"><div class="isi">
-  <figure class="lengkung m"><img src="img/pembuka.webp" width="1500" height="2068" alt="Ruli dan Dian bergandengan tangan di depan jendela lengkung"></figure>
+<section class="slide s-ayat"><div class="isi">
+  <figure class="lengkung m"><img loading="lazy" decoding="async" src="img/pembuka.webp" width="840" height="1158" alt="Ruli dan Dian bergandengan tangan di depan jendela lengkung"></figure>
   <p class="arab m" lang="ar" dir="rtl">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
   <blockquote class="m">Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.<cite>QS. Ar-Rum ayat 21</cite></blockquote>
   <svg class="pita-kecil m" aria-hidden="true"><use href="#i-pita"/></svg>
   <p class="undang m">Kami mengundang Bapak/Ibu/Saudara/i ke akad dan resepsi pernikahan kami.</p>
 </div></section>
 
-<section class="slide s-mempelai" data-buka="kipas" aria-label="Kedua mempelai"><div class="isi">
+<section class="slide s-mempelai" aria-label="Kedua mempelai"><div class="isi">
   <article>
-    <figure class="pigura m" data-mutiara="bingkai"><img class="potret" src="img/adi.webp" width="864" height="1152" alt="Ruli Kurniadi mengenakan seragam upacara"><img class="bingkai" src="img/bingkai.webp" alt=""></figure>
+    <figure class="pigura m" data-mutiara="bingkai"><img loading="lazy" decoding="async" class="potret" src="img/adi.webp" width="864" height="1152" alt="Ruli Kurniadi mengenakan seragam upacara"><img decoding="async" class="bingkai" src="img/bingkai.webp" alt=""></figure>
     <h2 class="skrip m">Ruli Kurniadi</h2>
     <p class="m">Putra kedua dari<br><b>Bapak Nurdiansyah</b> dan <b>Ibu Siti Zuraidah</b></p>
     <a class="medsos m" href="https://www.instagram.com/_neusdarx11_" target="_blank" rel="noopener" aria-label="Instagram Ruli, _neusdarx11_"><svg><use href="#i-ig"/></svg>_neusdarx11_</a>
   </article>
   <p class="dan skrip m" aria-hidden="true">&amp;</p>
   <article>
-    <figure class="pigura m" data-mutiara="bingkai"><img class="potret" src="img/dian.webp" width="864" height="1152" alt="Dian Rahmadani mengenakan gaun pengantin dan membawa buket mawar putih"><img class="bingkai" src="img/bingkai.webp" alt=""></figure>
+    <figure class="pigura m" data-mutiara="bingkai"><img loading="lazy" decoding="async" class="potret" src="img/dian.webp" width="864" height="1152" alt="Dian Rahmadani mengenakan gaun pengantin dan membawa buket mawar putih"><img decoding="async" class="bingkai" src="img/bingkai.webp" alt=""></figure>
     <h2 class="skrip m">Dian Rahmadani</h2>
     <p class="m">Putri kedua dari<br><b>Bapak Ery Azhari</b> dan <b>Ibu Evi Eryani</b></p>
     <a class="medsos m" href="https://www.instagram.com/diannnra" target="_blank" rel="noopener" aria-label="Instagram Dian, diannnra"><svg><use href="#i-ig"/></svg>diannnra</a>
   </article>
 </div></section>
 
-<section class="slide s-mundur" data-buka="pintu"><div class="isi">
+<section class="slide s-mundur"><div class="isi">
   <h2 class="m">Menuju hari bahagia</h2>
   <div class="plakat m" data-mutiara="plakat" id="mundur" role="timer" aria-label="Hitung mundur menuju acara">
     <p><b id="h">0</b>Hari</p><p><b id="j">00</b>Jam</p><p><b id="n">00</b>Menit</p><p><b id="d">00</b>Detik</p></div>
   <p class="skrip m" id="kabar">Sampai bertemu di Padang</p>
 </div></section>
 
-<section class="slide s-gosok" data-buka="oval"><div class="isi">
+<section class="slide s-gosok"><div class="isi">
   <i class="kilau"></i><div class="untai" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="oval m" id="oval"><img src="img/galeri-3-besar.webp" alt="Dian bersandar di bahu Ruli"><canvas id="gosok" aria-hidden="true"></canvas></div>
+  <div class="oval m" id="oval"><img loading="lazy" decoding="async" src="img/galeri-3.webp" alt="Dian bersandar di bahu Ruli"><canvas id="gosok" aria-hidden="true"></canvas></div>
   <button class="tombol kecil m" id="tampil" type="button">Tampilkan foto</button>
 </div></section>
 
-<section class="slide s-acara" data-buka="tirai" id="acara"><div class="isi">
-  <img class="tirai kr" src="img/tirai.webp" alt=""><img class="tirai kn" src="img/tirai.webp" alt=""><img class="gorden" src="img/gorden.webp" alt="">
+<section class="slide s-acara" id="acara"><div class="isi">
+  <img decoding="async" class="tirai kr" src="img/tirai.webp" alt=""><img decoding="async" class="tirai kn" src="img/tirai.webp" alt=""><img decoding="async" class="gorden" src="img/gorden.webp" width="738" height="251" alt="">
   <div class="tengah">
     <h2 class="skrip m">Akad &amp;<br>Resepsi</h2>
     <ol class="jadwal">
@@ -113,21 +112,12 @@
   </div>
 </div></section>
 
-<section class="slide s-surat" data-buka="serong"><div class="isi">
-  <figure><img src="img/bakti.webp" width="1400" height="2196" alt="Ruli berlutut dan mencium tangan Dian"></figure>
-  <h2 class="skrip m">Untuk Ayah dan Ibu</h2>
-  <p class="m">Tangan yang dulu menuntun langkah pertama kami, kini melepas kami berjalan berdua.</p>
-  <p class="m">Terima kasih untuk doa yang tidak pernah kami dengar, dan lelah yang tidak pernah Ayah dan Ibu ceritakan.</p>
-  <p class="m">Restui kami. Sejauh apa pun rumah kami nanti, jalan pulang selalu menuju Ayah dan Ibu.</p>
-  <div class="lagu m" id="putar" data-yt="UeUXUzWyv1A"><button type="button" aria-label="Putar lagu Urang Lalok Ayah Batanggang dari YouTube"><span class="bulat"><svg><use href="#i-putar"/></svg></span><span><small>Lagu untuk Ayah</small><b>Urang Lalok Ayah Batanggang</b>Silva Hayati</span></button></div>
-</div></section>
-
-<section class="slide s-galeri" data-buka="ketupat"><div class="isi">
+<section class="slide s-galeri"><div class="isi">
   <h2 class="skrip m">Galeri</h2>
   <div class="album" id="album"></div>
 </div></section>
 
-<section class="slide s-kasih" data-buka="amplop"><div class="isi">
+<section class="slide s-kasih"><div class="isi">
   <p class="m">Doa restu Anda sudah sangat berarti bagi kami. Jika ingin memberi hadiah, silakan lewat rekening atau kirim kado ke alamat berikut.</p>
   <div class="piagam m" data-mutiara="piagam"><svg class="ik"><use href="#i-kado"/></svg><h2 class="skrip">Tanda Kasih</h2>
     <p class="label">Transfer BCA</p><p class="nomor">0322543563</p><p>a.n. Dian Rahmadani</p>
@@ -136,19 +126,19 @@
   <button class="tombol m" type="button" data-salin="Jl. Air Camar II No. 13 RT 03 RW 07, Padang Timur, Kota Padang, Sumatera Barat"><svg><use href="#i-salin"/></svg><span>Salin alamat</span></button>
 </div></section>
 
-<section class="slide s-ucapan" data-buka="ombak"><div class="isi">
+<section class="slide s-ucapan"><div class="isi">
   <h2 class="m">Ucapan dan doa</h2>
   <p class="m" id="ajak">Ketuk amplop untuk menulis ucapan bagi kami.</p>
-  <button class="surat-renda m" id="amplopUcapan" type="button" aria-expanded="false" aria-controls="lipatForm" aria-label="Buka amplop ucapan"><img class="b" src="img/renda-badan.webp" alt=""><i class="kertas"></i><i class="saku"></i><img class="t" src="img/renda-tutup.webp" alt=""><img class="s" src="img/segel-mutiara.webp" alt=""></button>
+  <button class="surat-renda m" id="amplopUcapan" type="button" aria-expanded="false" aria-controls="lipatForm" aria-label="Buka amplop ucapan"><img decoding="async" class="b" src="img/renda-badan.webp" alt=""><i class="kertas"></i><i class="saku"></i><img decoding="async" class="t" src="img/renda-tutup.webp" alt=""><img decoding="async" class="s" src="img/segel-mutiara.webp" alt=""></button>
   <div class="lipat" id="lipatForm" inert><form id="formUcapan" novalidate>
     <label for="nama">Nama</label><input id="nama" maxlength="80" autocomplete="name">
     <label for="pesan">Ucapan untuk Ruli dan Dian</label><textarea id="pesan" maxlength="600" rows="4"></textarea>
     <button class="tombol" type="submit"><svg><use href="#i-kirim"/></svg>Kirim ucapan</button><p id="status" role="status"></p></form></div>
 </div></section>
 
-<section class="slide s-penutup" data-buka="oval"><div class="isi">
-  <figure><img src="img/penutup.webp" width="1400" height="2100" alt="Ruli dan Dian saling menatap di balik buket mawar putih"></figure>
-  <img class="segel-akhir m" src="img/segel-mutiara.webp" width="460" height="460" alt="">
+<section class="slide s-penutup"><div class="isi">
+  <figure><img loading="lazy" decoding="async" src="img/penutup.webp" width="1000" height="1500" alt="Ruli dan Dian saling menatap di balik buket mawar putih"></figure>
+  <img decoding="async" class="segel-akhir m" src="img/segel-mutiara.webp" width="460" height="460" alt="">
   <p class="m">Kehadiran dan doa restu Bapak/Ibu/Saudara/i adalah kehormatan bagi kami. Terima kasih.</p>
   <p class="skrip nama m">Ruli <i>&amp;</i> Dian</p>
   <p class="keluarga m">Keluarga Bapak Nurdiansyah dan Ibu Siti Zuraidah<br>Keluarga Bapak Ery Azhari dan Ibu Evi Eryani</p>
@@ -160,7 +150,7 @@
   <button class="bulat" id="lalu" type="button" aria-label="Foto sebelumnya"><svg><use href="#i-kiri"/></svg></button><p id="nomor"></p><button class="bulat" id="lanjut" type="button" aria-label="Foto berikutnya"><svg><use href="#i-kanan"/></svg></button></dialog>
 <button class="bulat" id="musik" type="button" aria-pressed="false" aria-label="Musik latar" hidden><svg viewBox="0 0 22 22"><path d="M3 8.500v5h3.500L11 17.500v-13L6.500 8.500z"/><path class="bunyi" d="M14 8c1.500 1.800 1.500 4.200 0 6M16.500 5.500c3 3.200 3 7.800 0 11"/><path class="diam" d="M14 8.500l5 5M19 8.500l-5 5"/></svg></button>
 <audio id="lagu" src="audio/musik.mp3" loop preload="none"></audio>
-<script src="undangan.js"></script>
-<script type="module" src="js/mutiara.js"></script>
+<script src="undangan.js?v=4"></script>
+
 </body>
 </html>

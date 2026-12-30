@@ -71,7 +71,7 @@ const garis=e=>{const b=c.getBoundingClientRect(),k=c.width/b.width,p=[(e.client
 c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pr=null;garis(e)};c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))garis(e)};$('tampil').onclick=selesai}
 
 /* Galeri */
-const foto=['Dian menatap Ruli yang duduk merangkulnya','Ruli dan Dian berdiri berdampingan','Dian bersandar di bahu Ruli','Dian bersimpuh dengan gaun terbentang, Ruli duduk di belakangnya','Ruli mencium tangan Dian','Ruli berlutut dan mencium tangan Dian','Ruli dan Dian bergandengan di depan jendela lengkung'];
+const foto=['Dian menatap Ruli yang duduk merangkulnya','Ruli mencium kening Dian yang memegang buket bunga','Dian bersandar di bahu Ruli','Dian bersimpuh dengan gaun terbentang, Ruli duduk di belakangnya','Ruli mencium tangan Dian','Ruli berlutut dan mencium tangan Dian','Ruli dan Dian bergandengan di depan jendela lengkung'];
 const rel=$('rel');$('album').innerHTML=foto.map((a,i)=>`<button class="m" type="button" data-i="${i}" aria-label="Perbesar foto: ${a}"><span><img src="img/galeri-${i+1}${i%3?'':'-besar'}.webp" width="760" height="1140" alt="${a}" loading="lazy"></span></button>`).join('');
 rel.innerHTML=foto.map((a,i)=>`<figure><img src="img/galeri-${i+1}-besar.webp" alt="${a}" loading="lazy"></figure>`).join('');
 const kini=()=>Math.round(rel.scrollLeft/rel.clientWidth),geser=(i,b)=>rel.scrollTo({left:i*rel.clientWidth,behavior:b||(tenang?'auto':'smooth')}),tandai=()=>{const i=kini();$('nomor').textContent=`${i+1}/${foto.length}`;$('lalu').disabled=i<1;$('lanjut').disabled=i>foto.length-2};
